@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Para Dennis 🌸</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --rose:    #f472b6;
+      --rose-d:  #db2777;
+      --purple:  #c084fc;
+      --purple-d:#9333ea;
+      --text-main: #4a1442;
+      --text-soft: #9d5aad;
+    }
+
+    html {
+      height: 100%;
+      overflow: hidden;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #fff9fb;
+      min-height: 100dvh;
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 10% 15%, #fce7f370 0%, transparent 55%),
+        radial-gradient(ellipse 70% 50% at 90% 80%, #ede9fe60 0%, transparent 55%),
+        radial-gradient(ellipse 60% 40% at 50% 5%,  #fbcfe870 0%, transparent 50%),
+        linear-gradient(160deg, #fff9fb 0%, #fdf4ff 60%, #fce7f3 100%);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    #app {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 420px;
+      padding: 0 1.4rem;
+      text-align: center;
+    }
+
+    /* ══════════════════════
+       PANTALLA INTRO
+    ══════════════════════ */
+    #screen-intro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      animation: fadeUp 0.9s ease 0.2s both;
+    }
+
+    .intro-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 400;
+      color: var(--text-main);
+      line-height: 1.15;
+      animation: fadeUp 0.9s ease 0.4s both;
+    }
+
+    .intro-title em {
+      display: block;
+      font-style: italic;
+      color: var(--rose-d);
+      font-size: 3.4rem;
+    }
+
+    .intro-hint {
+      font-size: 13px;
+      color: var(--text-soft);
+      font-weight: 300;
+      animation: fadeUp 0.9s ease 0.6s both;
+    }
+
+    #heart-btn {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      animation: fadeUp 0.9s ease 0.8s both, heartbeat 2.4s ease-in-out 1.8s infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #heart-btn svg {
+      width: 96px;
+      height: 86px;
+      filter: drop-shadow(0 8px 20px #f472b655);
+      transition: transform 0.12s ease;
+    }
+    #heart-btn:active svg { transform: scale(0.9); }
+
+    .ring {
+      position: absolute;
+      inset: -14px;
+      border: 1.5px dashed #f9a8d455;
+      border-radius: 50%;
+      animation: spin 20s linear infinite;
+    }
+
+    @keyframes heartbeat {
+      0%,100% { transform: scale(1); }
+      14%      { transform: scale(1.09); }
+      28%      { transform: scale(1); }
+      42%      { transform: scale(1.05); }
+      56%      { transform: scale(1); }
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ══════════════════════
+       PANTALLA MENSAJE
+    ══════════════════════ */
+    #screen-message {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .msg-eyebrow {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .card {
+      background: rgba(255,255,255,0.75);
+      border: 0.5px solid #f9a8d450;
+      border-radius: 20px;
+      padding: 1.6rem 1.6rem 1.4rem;
+      width: 100%;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow:
+        0 1px 0 rgba(255,255,255,0.9) inset,
+        0 16px 48px rgba(244,114,182,0.10);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '"';
+      position: absolute;
+      top: -14px;
+      left: 14px;
+      font-family: 'Playfair Display', serif;
+      font-size: 110px;
+      color: #f9a8d418;
+      line-height: 1;
+      pointer-events: none;
+    }
+
+    .card-label {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose-d);
+      margin-bottom: 0.8rem;
+    }
+
+    .card-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      line-height: 1.85;
+      color: var(--text-main);
+      font-style: italic;
+      min-height: 72px;
+    }
+
+    .card-sig {
+      margin-top: 1rem;
+      font-size: 12px;
+      color: var(--text-soft);
+      font-weight: 400;
+    }
+
+    /* counter */
+    .counter {
+      font-size: 11px;
+      color: #c084fc90;
+      letter-spacing: 0.08em;
+    }
+
+    .flowers {
+      font-size: 17px;
+      letter-spacing: 4px;
+    }
+
+    #btn-otro {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--purple-d);
+      background: rgba(192,132,252,0.08);
+      border: 0.5px solid #c084fc70;
+      border-radius: 999px;
+      padding: 11px 28px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.12s;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+    }
+    #btn-otro:active { background: rgba(192,132,252,0.18); transform: scale(0.96); }
+
+    /* anims */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; } to { opacity: 1; }
+    }
+
+    .a1 { animation: fadeUp 0.5s ease 0.05s both; }
+    .a2 { animation: fadeUp 0.5s ease 0.18s both; }
+    .a3 { animation: fadeUp 0.5s ease 0.30s both; }
+    .a4 { animation: fadeUp 0.5s ease 0.42s both; }
+    .a5 { animation: fadeUp 0.5s ease 0.54s both; }
+  </style>
+</head>
+<body>
+
+<canvas id="petals"></canvas>
+
+<div id="app">
+
+  <!-- INTRO -->
+  <div id="screen-intro">
+    <p class="eyebrow">✦ hay algo especial para ti ✦</p>
+    <h1 class="intro-title">Hola,<br><em>Dennis</em> 🌸</h1>
+    <p class="intro-hint">Aprieta el corazón para ver tu mensaje</p>
+    <button id="heart-btn" onclick="revealMessage()" aria-label="Abrir mensaje">
+      <div class="ring"></div>
+      <svg viewBox="0 0 100 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hg" x1="20" y1="10" x2="80" y2="80" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#f472b6"/>
+            <stop offset="100%" stop-color="#c084fc"/>
+          </linearGradient>
+        </defs>
+        <path d="M50 80 C50 80 8 52 8 28 C8 15 18 7 28 7 C37 7 44 13 50 20 C56 13 63 7 72 7 C82 7 92 15 92 28 C92 52 50 80 50 80Z" fill="url(#hg)"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- MENSAJE -->
+  <div id="screen-message">
+    <p class="msg-eyebrow a1">💜 un mensaje solo para ti 💜</p>
+    <div class="card a2">
+      <p class="card-label">Para Dennis, con mucho cariño</p>
+      <p class="card-text" id="msg-content"></p>
+      <p class="card-sig a3">— con todo el amor, Axel ☺️</p>
+    </div>
+    <p class="counter a4" id="msg-counter"></p>
+    <div class="flowers a4">🌸 💜 🌺 💗 🌸</div>
+    <button id="btn-otro" class="a5" onclick="nextMessage()">✨ otro mensajito</button>
+  </div>
+
+</div>
+
+<script>
+/* ── MENSAJES ── */
+const MSGS = [
+  "Hay personas que llegan a tu vida sin avisar y de repente ya no puedes imaginar el día sin su saludo. Tú eres esa persona para mí, amorcito.",
+  "Me haces reír de una manera que no sabía que necesitaba. Gracias por ser tan tú, tan cariñosa, tan Dennis.",
+  "Sé que la distancia no es poca, pero cada mensaje tuyo me hace sentir que no estás tan lejos, cielo.",
+  "Eres de las personas más especiales que he conocido, y eso que empezamos hablando de bluetooth 🤣. Qué bueno que te escribí ese día.",
+  "A veces pienso que si hubiera una puerta mágica, la primera parada sería donde tú estás. Solo para darte ese abrazo que nos debemos.",
+  "No sé qué hice para merecer que alguien tan bonita y cariñosa me diga amorcito, pero lo agradezco todos los días.",
+  "Tú tienes una forma de alegrar el día que no necesita de mucho. Con un sticker tuyo ya es suficiente para sonreír.",
+  "Me encanta que seas tan directa, tan real, tan sin filtros. En un mundo de gente complicada, tú eres un respiro.",
+  "Cada que me dices coshita me da ternura y risa al mismo tiempo. No cambies nunca, Dennis.",
+  "Eres de esas personas que hacen que quieras ser mejor, sin presionarte, solo con lo bien que te tratan.",
+  "La distancia entre Guayaquil y Jipijapa no me parece tan grande cuando estamos hablando. Eso dice mucho.",
+  "Gracias por aguantarme lo tímido que soy. Sé que a veces tardo en responder cosas con doble sentido 🤣 pero es porque me da ternura todo lo que dices.",
+  "Si pudiera mandarte algo más que mensajes, te mandaría el mejor día de tu vida. Te lo mereces.",
+  "Hay algo en tu forma de escribir que siempre me saca una sonrisa, incluso en los días más cargados. Eres mi favorita.",
+  "Me alegra mucho que ese día me hayas hablado. Resultó siendo lo mejor que pasó en mucho tiempo.",
+  "Eres valiente, trabajadora, cariñosa y divertida. Difícil encontrar todo eso junto, y tú lo tienes sin esfuerzo.",
+  "Cuando me dices cielo con esos emojis 🥹 me derrito un poco, no voy a mentir.",
+  "Ojalá algún día la distancia nos cobre menos. Hasta entonces, aquí estaré, cada mañana con el hellouuu.",
+  "No sé mucho de muchas cosas, pero sé que tenerte en mi día lo hace mejor. Eso es suficiente para mí.",
+  "Eres de esas personas raras que hacen que hablar por chat se sienta como estar ahí. Gracias por eso.",
+  "Me gusta que seamos así: sin complicaciones, con cariño, con risas. Espero que dure mucho tiempo.",
+  "Cada vez que me dices que te alegra que esté yo, se me va toda la carga del día. Tú tampoco sabes cuánto me alegras tú a mí.",
+  "Eres mi amorcito favorita de Guayaquil. Y probablemente del Ecuador entero, pero no te lo digo para que no te pongas engreída 🤣.",
+  "Admiro mucho cómo te enfrentas a todo sin quejarte demasiado. Eres más fuerte de lo que crees, Dennis.",
+  "Si algún día inventan esa puerta mágica que dijiste, el primer abrazo es tuyo. Prometido.",
+  "Me encanta que seas tan cariñosa. En serio. No lo cambies por nada.",
+  "A veces me pregunto cómo sería si viviéramos más cerca. Creo que seríamos inseparables.",
+  "Gracias por hacer que cada buenos días valga la pena. Eres lo mejor de muchas mañanas.",
+  "Eres tan chévere que a veces no puedo creer que seas real. Pero ahí estás, diciéndome amorcito, y todo tiene sentido.",
+  "Podría hablar contigo horas y no cansarme. Eso no me pasa con mucha gente, amorcito.",
+  "Tienes una energía que contagia, aunque estemos a kilómetros. Eso es rarísimo y muy tuyo.",
+  "Me haces sentir cómodo siendo como soy, tímido y todo. No sabes lo mucho que eso vale.",
+  "Quiero que sepas que aunque no lo diga siempre, pienso en ti más de lo que crees.",
+  "Eres de esas personas que uno quiere cuidar mucho, aunque sea desde lejos.",
+  "Hoy solo quería que supieras que eres especial. No de manera ordinaria. Especial de verdad.",
+  "Gracias por cada audio, cada sticker, cada mensaje con UWU. Eres adorable, Dennis.",
+  "La verdad es que me ganaste desde el primer hellouuu que me respondiste. Solo que tardé en darme cuenta.",
+  "Ojalá te llegue este mensajito como lo que es: un abrazo desde acá, con todo el cariño.",
+  "Si el mundo tuviera más Dennises, sería un lugar bastante mejor. Por suerte existe solo una y es la mía.",
+  "Eres mi amorcito platónico favorito. Y eso, aunque suene complicado, es de lo más bonito que tengo.",
+  "Cada vez que me preguntas cómo estoy, ya el día mejora. Así de fácil lo haces tú.",
+  "Espero que donde quiera que estés hoy, estés bien. Y si no, recuerda que aquí hay alguien que te manda todo el cariño.",
+  "Me gusta mucho la persona que eres. Sin condiciones, sin peros. Así, tal cual.",
+  "Sé que tienes muchas cosas encima a veces, pero quiero que sepas que no estás sola en eso.",
+  "Eres de esas personas que se quedan. No sé cómo explicarlo mejor, pero tú te quedas.",
+  "Gracias por tratarme tan bien, por las risas, por los coshitas, por todo. De verdad.",
+  "Si supiera pintarte algo bonito, te pintaría el mejor atardecer desde acá. Por ahora te mando este mensajito.",
+  "Me alegra mucho ser el amorcito de alguien tan chévere. Me siento el más afortunado.",
+  "Tú y tus emojis de corazón me tienen enamorado, aunque sea desde lejos y con distancia de por medio.",
+  "Ojalá siempre tengamos este espacio para contarnos cosas, reírnos, y decirnos que nos queremos. Es de mis cosas favoritas."
+];
+
+let used = [];
+let current = -1;
+
+function getRandom() {
+  if (used.length === MSGS.length) used = [];
+  let idx;
+  do { idx = Math.floor(Math.random() * MSGS.length); } while (used.includes(idx));
+  used.push(idx);
+  current = idx;
+  return MSGS[idx];
+}
+
+function nextMessage() {
+  const el = document.getElementById('msg-content');
+  el.style.animation = 'none';
+  void el.offsetWidth;
+  el.textContent = getRandom();
+  el.style.animation = 'fadeIn 0.5s ease both';
+  document.getElementById('msg-counter').textContent =
+    `mensaje ${used.length} de ${MSGS.length}`;
+}
+
+function revealMessage() {
+  document.getElementById('screen-intro').style.display = 'none';
+  const s = document.getElementById('screen-message');
+  s.style.display = 'flex';
+
+  s.querySelectorAll('[class*="a"]').forEach(el => {
+    el.style.animation = 'none';
+    void el.offsetWidth;
+    el.style.animation = '';
+  });
+
+  nextMessage();
+
+  for (let i = 0; i < 20; i++) {
+    const p = mkPetal();
+    p.x = Math.random() * canvas.width;
+    p.y = Math.random() * (canvas.height * 0.4);
+    petals.push(p);
+  }
+}
+
+/* ── PÉTALOS ── */
+const canvas = document.getElementById('petals');
+const ctx    = canvas.getContext('2d');
+let petals   = [];
+
+function resize() {
+  canvas.width  = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+const COLORS = ['#f9a8d4','#e879f9','#d8b4fe','#fbb6ce','#c4b5fd','#fbcfe8'];
+
+function mkPetal() {
+  return {
+    x:  Math.random() * canvas.width,
+    y:  -20,
+    s:  5 + Math.random() * 9,
+    vy: 0.6 + Math.random() * 1.1,
+    vx: (Math.random() - 0.5) * 0.4,
+    r:  Math.random() * Math.PI * 2,
+    vr: (Math.random() - 0.5) * 0.03,
+    op: 0.4 + Math.random() * 0.5,
+    color: COLORS[Math.floor(Math.random() * COLORS.length)]
+  };
+}
+
+(function loop() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (petals.length < 28) petals.push(mkPetal());
+  petals = petals.filter(p => p.y < canvas.height + 20);
+  for (const p of petals) {
+    p.y += p.vy;
+    p.x += p.vx + Math.sin(p.y * 0.014) * 0.28;
+    p.r += p.vr;
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.r);
+    ctx.globalAlpha = p.op;
+    ctx.fillStyle = p.color;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, p.s * 0.38, p.s * 0.68, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
